@@ -17,7 +17,7 @@ To be more specific, we can image each time step denotes a 10mins time interval.
 
 ### How to import your data into this simulator
 
-1. Import real order data into the simulator
+1. #### Import real order data into the simulator
 
 - **mapped_matrix_int**:    
    The id of valid grid in the grid world. -100 indicates invalid grid.   
@@ -36,31 +36,38 @@ To be more specific, we can image each time step denotes a 10mins time interval.
 - **probability**
    The probability of each order in _real_orders_ being sampled.
 - **real_orders**
-   A matrix of size _number of orders_ x 5
-   ```real_orders[0] = [270.     9.   143.     2.    13.65] indicate start grid_id = 278, end grid_id = 9, order generated time = 143, order duration = 2, order price = 13.65.
-   ```
+   A matrix of size _number of orders_ x 5.
+```
+real_orders[0] = [270.     9.   143.     2.    13.65]   
+indicate start grid_id = 278, end grid_id = 9, order generated time = 143, order duration = 2, order price = 13.65.
+```
+
 - **onoff_driver_location_mat**
    A 3d array of size 144 x number of grid x 2. 
 ```
-onoff_driver_location_mat[0][1] = [-0.625       2.92350389], mean and std of changes of driver by online offline status updates at time step 0 and valid grid 1. env.target_node_ids[1] will relate this valid grid 1 to grid_id.
+onoff_driver_location_mat[0][1] = [-0.625       2.92350389], 
+mean and std of changes of driver by online offline status updates at time step 0 and valid grid 1. env.target_node_ids[1] will relate this valid grid 1 to grid_id.
 ```
 
-2. Import synthetic order data into the simulator
+2. #### Import synthetic order data into the simulator
 
 - **order_num_dist**:   
    order_num_dist is list of length 144. Each element is a dictionary. 
 ```
-i.e. order_num_dist[0][22] = [mean, variance] indicates at time 0, the mean and std of number of orders on grid_matrix_id 22. 
+i.e. order_num_dist[0][22] = [mean, variance] 
+indicates at time 0, the mean and std of number of orders on grid_matrix_id 22. 
 ```
 - **order_time_dist**:
   A list of length L_max. The probability distribution of duration (order end time - order start time) of orders.  If L_max = 9, the longest duration of order is 1.5 hours. 
 ```
-order_time_dist = [0.5, 0.4,  0.1] indicates there are 50% of orders last for 10 minutes, 40% last for 20 minutes and 10% last for 30 minutes (3 time steps). 
+order_time_dist = [0.5, 0.4,  0.1] 
+indicates there are 50% of orders last for 10 minutes, 40% last for 20 minutes and 10% last for 30 minutes (3 time steps). 
 ```
 - **order_price_dist**:
    A 2d list of size L_max x 2
 ```
-order_price_dist[0] = [10, 2] indicate the mean and std of orders' price for those orders last 10 minutes.
+order_price_dist[0] = [10, 2] 
+indicate the mean and std of orders' price for those orders last 10 minutes.
 ```
 
 NOTICE: grid_matrix_id is the index of grid in this matrix _mapped_matrix_int_ .  grid_id is the id of valid grid set by yourself. They can be same. 
