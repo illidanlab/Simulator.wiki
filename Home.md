@@ -21,7 +21,7 @@ To be more specific, we can image each time step denotes a 10mins time interval.
 
 - **mapped_matrix_int**:    
    The id of valid grid in the grid world. -100 indicates invalid grid.   
-- idle_driver_dist_time:  
+- **idle_driver_dist_time**:  
    A list of length 144. 
 ```idle_driver_dist_time[0] = [10000, 200], the mean and std of total number of idle drivers for entire simulator at time step 0. ```
 - **idle_driver_location_mat**:   
